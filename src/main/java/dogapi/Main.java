@@ -24,8 +24,15 @@ public class Main {
      * returned by the fetcher
      */
     public static int getNumberOfSubBreeds(String breed, BreedFetcher breedFetcher) {
-        // TODO Task 3 implement this code so that it is entirely consistent with its provided documentation.
-        // return statement included so that the starter code can compile and run.
-        return -1;
+        // The try-catch block is necessary to handle the case where the breed is not found.
+        try {
+            // Attempt to get the list of sub-breeds from the fetcher.
+            List<String> subBreeds = breedFetcher.getSubBreeds(breed);
+            // If the call succeeds, return the size of the list. This will be 0 if there are no sub-breeds.
+            return subBreeds.size();
+        } catch (Exception e) {
+            // As required by the documentation, if a BreedNotFoundException is caught, return 0.
+            return 0;
+        }
     }
 }

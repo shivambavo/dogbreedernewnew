@@ -11,11 +11,13 @@ public class BreedFetcherForLocalTesting implements BreedFetcher {
     private int callCount = 0;
 
     @Override
-    public List<String> getSubBreeds(String breed) {
+    // Add "throws BreedNotFoundException" to match the interface contract.
+    public List<String> getSubBreeds(String breed) throws BreedNotFoundException {
         callCount++;
         if ("hound".equalsIgnoreCase(breed)) {
             return List.of("afghan", "basset");
         }
+        // This line throws a checked exception, so the method must declare it.
         throw new BreedNotFoundException(breed);
     }
 
